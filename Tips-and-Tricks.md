@@ -45,7 +45,7 @@ You need to add another entry for `gh`, which is very similar to the
 
 ## Using Git URL rewriting instead
 
-Given the about SSH identity you might want to consider useing Git's
+Given the above SSH identity you might want to consider using Git's
 URL rewriting functionality instead.  To do so remove the respective
 configuration from ~~/.ssh/config~, and then add something like this
 to ~~/.config/git/config~:
