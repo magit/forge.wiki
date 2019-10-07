@@ -47,8 +47,8 @@ You need to add another entry for `gh`, which is very similar to the
 
 Given the above SSH identity you might want to consider using Git's
 URL rewriting functionality instead.  To do so remove the respective
-configuration from ~~/.ssh/config~, and then add something like this
-to ~~/.config/git/config~:
+configuration from `~/.ssh/config`, and then add something like this
+to `~/.config/git/config`:
 
 ```
 [url "git@github.com:"]
