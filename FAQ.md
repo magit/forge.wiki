@@ -1,0 +1,1 @@
+Okay okay, I will write a FAQ, but for now please follow [this link](https://github.com/magit/forge/issues?q=label%3Afaq+) to a list of such questions, which hasn't been fully streamlined yet.
