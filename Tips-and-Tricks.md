@@ -57,3 +57,13 @@ to `~/.config/git/config`:
 
 If you use this approach, then you do not have to (and should not) add
 an entry for `gh` to `forge-alist`.
+
+## Accessing private repositories or organization
+
+Please ensure your access token has the necessary permissions. The API would likely return a 404 to not disclose private repositories. Example for Github these scopes are required:
+```
+  - ~repo~ grants full read/write access to private and public
+    repositories.
+  - ~user~ grants access to profile information.
+  - ~read:org~ grants read-only access to organization membership.
+```
