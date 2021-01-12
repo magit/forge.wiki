@@ -32,10 +32,10 @@ I plan to add full support for the APIs of two more forges: Gitea and
 Sourceforge.  If it proofs to be as simple as adjusting the Gitea
 support a bit, then I will also support Gogs.
 
-I do **not** plan add **full** (i.e. API) support for any other forges
+I do **not** plan to add **full** (i.e. API) support for any other forges
 myself.  Pull-requests are welcome, but implementing support for a new
-API is quite a bit of work.  Maintaining the implemenation and helping
-users will also require work and I would apprechiate it if you
+API is quite a bit of work.  Maintaining the implementation and helping
+users will also require work and I would appreciate it if you
 committed to do that as well.
 
 Here are some topics discussing various forges, including some
