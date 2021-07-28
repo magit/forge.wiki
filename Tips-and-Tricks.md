@@ -67,3 +67,26 @@ Please ensure your access token has the necessary permissions. The API would lik
   - ~user~ grants access to profile information.
   - ~read:org~ grants read-only access to organization membership.
 ```
+
+## Accessing private GitLab instances via HTTP
+
+Only secure instances are supported by default (see [issue #9](https://github.com/magit/forge/issues/9) for details).
+
+However, private GitLab instances via HTTP can easily be configured using the following workaround:
+```
+(defclass forge-gitlab-http-repository (forge-gitlab-repository)
+  ((issues-url-format         :initform "http://%h/%o/%n/issues")
+   (issue-url-format          :initform "http://%h/%o/%n/issues/%i")
+   (issue-post-url-format     :initform "http://%h/%o/%n/issues/%i#note_%I")
+   (pullreqs-url-format       :initform "http://%h/%o/%n/merge_requests")
+   (pullreq-url-format        :initform "http://%h/%o/%n/merge_requests/%i")
+   (pullreq-post-url-format   :initform "http://%h/%o/%n/merge_requests/%i#note_%I")
+   (commit-url-format         :initform "http://%h/%o/%n/commit/%r")
+   (branch-url-format         :initform "http://%h/%o/%n/commits/%r")
+   (remote-url-format         :initform "http://%h/%o/%n")
+   (create-issue-url-format   :initform "http://%h/%o/%n/issues/new")
+   (create-pullreq-url-format :initform "http://%h/%o/%n/merge_requests/new")
+   (pullreq-refspec :initform "+refs/merge-requests/*/head:refs/pullreqs/*")))
+
+(add-to-list 'ghub-insecure-hosts "git.private.network.repo/api/v4")
+```
