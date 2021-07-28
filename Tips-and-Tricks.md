@@ -2,7 +2,7 @@ Please add your tips and tricks here.
 
 ----
 
-# Using SSH identities
+## Using SSH identities
 
 Given an SSH identity such as
 
@@ -19,7 +19,7 @@ Host gh
 $ git clone gh:magit/forge
 ```
 
-## Teaching Forge about SSH identities
+### Teaching Forge about SSH identities
 
 Forge needs a little bit of help though.  You need to add a new entry
 to `forge-alist`.
@@ -43,7 +43,7 @@ You need to add another entry for `gh`, which is very similar to the
  forge-github-repository)
 ```
 
-## Using Git URL rewriting instead
+### Using Git URL rewriting instead
 
 Given the above SSH identity you might want to consider using Git's
 URL rewriting functionality instead.  To do so remove the respective
@@ -60,19 +60,23 @@ an entry for `gh` to `forge-alist`.
 
 ## Accessing private repositories or organization
 
-Please ensure your access token has the necessary permissions. The API would likely return a 404 to not disclose private repositories. Example for Github these scopes are required:
-```
-  - ~repo~ grants full read/write access to private and public
-    repositories.
-  - ~user~ grants access to profile information.
-  - ~read:org~ grants read-only access to organization membership.
-```
+Please ensure your access token has the necessary permissions. The API
+would likely return a 404 to not disclose private
+repositories. Example for Github these scopes are required:
+
+- `repo` grants full read/write access to private and public
+  repositories.
+- `user` grants access to profile information.
+- `read:org` grants read-only access to organization membership.
 
 ## Accessing private GitLab instances via HTTP
 
-Only secure instances are supported by default (see [issue #9](https://github.com/magit/forge/issues/9) for details).
+Only secure instances are supported by default (see [issue
+#9](https://github.com/magit/forge/issues/9) for details).
 
-However, private GitLab instances via HTTP can easily be configured using the following workaround:
+However, private GitLab instances via HTTP can easily be configured
+using the following workaround:
+
 ```
 (defclass forge-gitlab-http-repository (forge-gitlab-repository)
   ((issues-url-format         :initform "http://%h/%o/%n/issues")
