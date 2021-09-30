@@ -2,3 +2,4 @@ This page lists some things users might get wrong and strategies for finding out
 
 * In `~/.authsource.gpg` the `# -*- epa-file-encrypt-to: ("you@example.com") -*-` line has to be properly marked as a comment using the `#`. See [#186](https://github.com/magit/forge/issues/186).
 * Set `auth-source-debug` to `trivia` as described [in the manual](https://www.gnu.org/software/emacs/manual/html_node/auth/Help-for-users.html). It might just tell you what's wrong.
+* During the setup process, if you entered your _email address_ instead of your GitHub _username_, you need to remove your email address from the git config. To do that, if you set your email address globally, do `git config --unset --global github.user`. If you set your email address locally, navigate to that repo and do `git config --unset --local github.user`. Then restart the setup process. See https://github.com/magit/forge/discussions/415 for related blundering.
