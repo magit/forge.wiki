@@ -106,7 +106,7 @@ function `ghub--headers` to inject the access token:
 (advice-add 'ghub--headers :around
             (lambda (original-fun headers host &rest r)
               (if (string-match-p (regexp-quote "zero-trust.forge") host)
-                  (push (cons "access-token" (get-cf-access-token)) headers)
+                  (push (cons "access-token" (tmp-access-token)) headers)
                 nil)
               (apply original-fun headers host r)))
 ```
