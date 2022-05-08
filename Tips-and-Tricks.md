@@ -94,3 +94,19 @@ using the following workaround:
 
 (add-to-list 'ghub-insecure-hosts "git.private.network.repo/api/v4")
 ```
+
+## Accessing private forge through zero trust proxy
+
+To access a private forge through a zero-trust proxy, an additional
+access token must be attached to requests. Let `tmp-access-token` be
+a function that returns access token in a string. We can advise
+function `ghub--headers` to inject the access token:
+
+```
+(advice-add 'ghub--headers :around
+            (lambda (original-fun headers host &rest r)
+              (if (string-match-p (regexp-quote "zero-trust.forge") host)
+                  (push (cons "access-token" (get-cf-access-token)) headers)
+                nil)
+              (apply original-fun headers host r)))
+```
