@@ -1,0 +1,65 @@
+For now this is just a dump of my bookmarks, but I plan to try some
+of these out at some point.  I might then blog about what I saw and
+hopefull will also find some inspiration.
+
+Also see my similar list of [[https://github.com/magit/magit/wiki/Other-Tools][Git tools]] and my (outdated) [[https://github.com/tarsius-legacy/git-elisp-overview][list of Emacs
+packages for Git]].
+
+** Clients
+
+- [[https://github.com/FlowerAutomation/flower][flower]] A Clojure (and Emacs) library for integration with Github,
+  Gitlab, Atlassian Jira, Microsoft TFS, Microsoft Exchange and Slack.
+
+** Centralized Forges
+*** Github
+**** Backup
+
+- [[https://github-backup.branchable.com][github-backup]] Backs up everything GitHub publishes about a
+  repository.
+- [[https://www.gharchive.org][GH Archive]] Record the public GitHub timeline, archive it, and make
+  it easily accessible for further analysis.
+
+**** Notifications
+
+- [[https://octobox.io][octobox]] Untangle your GitHub Notifications.
+
+**** Actions
+
+- [[https://github.com/nektos/act][act]] Run your GitHub Actions locally.
+- [[https://github.com/probot][probot]] GitHub Apps to automate and improve your workflow.
+- [[https://github.com/mergeability/mergeable][mergeable]] All the missing GitHub automation.
+- [[https://github.com/cla-assistant/cla-assistant][cla-assistant]] Contributor License Agreement assistant.
+
+** Distributed Forges
+
+- [[https://github.com/forgefed/forgefed][forgefed]] Federation Protocol for Forge Services (extension to
+  ActivityPub).
+- [[https://blog.printf.net/articles/2015/05/29/announcing-gittorrent-a-decentralized-github/][GitTorrent]] A Decentralized GitHub.
+- [[https://radicle.xyz][radicle]] Radicle enables developers to securely collaborate on
+  software over a peer-to-peer network built on Git.
+- [[https://scuttlebutt.nz][scuttlebutt]] A decentralised platform. ([[https://www.youtube.com/watch?v=wE3BxeBdvzs][talk]])
+- [[https://github.com/quorumcontrol/dgit][dgit]] Adds decentralized ownership to git - powered by Tupelo DLT and
+  Skynet.
+
+
+** Inline Issue Tracking
+
+- [[https://github.com/dspinellis/git-issue#related-work][Another list of tools]] 
+- [[https://github.com/dspinellis/git-issue][git-issue]] Git-based decentralized issue management.
+- [[https://github.com/neithernut/git-dit][git-dit]] Decentralized Issue Tracking for git.
+- [[https://github.com/tomheon/diffscuss][diffscuss]] Code reviews in plain text.
+- [[https://rubygems.org/gems/ditz/versions/0.5][ditz]] A simple, light-weight distributed issue tracker designed to
+  work with distributed version control systems
+  - [[https://hg.sr.ht/~zondo/pyditz][pyditz]] A drop-in replacement for the Ditz distributed issue
+    tracker.
+   - [[https://github.com/kentaro/emacs-ditz][emacs-ditz]] Emacs interface to Ditz issue tracking system.
+
+** Email Workflow
+
+- [[https://git-send-email.io][Learn to use email with git]]
+- [[https://protesilaos.com/codelog/2022-04-09-simple-guide-git-patches-emacs][Primer on formatting Git patches with Emacs (Magit)]] 2022 Protesilaos Stavrou
+- [[https://scripter.co/creating-a-patch-file-using-magit/?utm_source=atom_feed][Creating a patch file using Magit]] 2022 Kaushal Modi 
+- [[https://www.reddit.com/r/emacs/comments/udjk8l][Send pull requests in projects that use the mailings]] 2022 reddit
+- [[https://drewdevault.com/2018/07/02/Email-driven-git.html][The advantages of an email-driven git workflow]] 2018 Drew DeVault
+- [[https://lists.gnu.org/archive/html/emacs-devel/2020-06/msg00548.html][Problem with Emacs bug tracker]]
+- [[https://gitgitgadget.github.io/][GitGitGadget]] Contributing git.git patches via GitHub PRs.
