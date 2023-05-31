@@ -1,4 +1,6 @@
-Please add your tips and tricks here.
+Please add your tips and tricks here. If you prefer, you can instead [create](https://github.com/magit/forge/discussions/new?category=show-and-tell) a show & tell "discussion".
+
+Also see the list of [show & tell "discussions"](https://github.com/magit/forge/discussions/categories/show-and-tell).
 
 ----
 
