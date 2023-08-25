@@ -10,7 +10,7 @@ the manual.  It is a somewhat lengthy introduction, but I strongly recommend
 that you do not skip it.
 
 If you would rather take the risk and read a shorter guide,
-[here is one](https://practical.li/spacemacs/source-control/forge-configuration.html)
+[here is one](https://practical.li/spacemacs/source-control/forge-configuration/)
 by [@practicalli-john](https://github.com/practicalli-john).
 
 ### Miscellaneous
