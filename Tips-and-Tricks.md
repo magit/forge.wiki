@@ -23,6 +23,9 @@ $ git clone gh:magit/forge
 
 ### Teaching Forge about SSH identities
 
+> [!IMPORTANT]
+> Starting with Forge v0.4.0, this isn't necessary anymore. If you added such an entry in the past, you should remove it.
+
 Forge needs a little bit of help though.  You need to add a new entry
 to `forge-alist`.
 
