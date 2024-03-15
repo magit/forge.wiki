@@ -40,6 +40,8 @@ packages for Git]].
 - [[https://scuttlebutt.nz][scuttlebutt]] A decentralised platform. ([[https://www.youtube.com/watch?v=wE3BxeBdvzs][talk]])
 - [[https://github.com/quorumcontrol/dgit][dgit]] Adds decentralized ownership to git - powered by Tupelo DLT and
   Skynet.
+- [[https://github.com/decentlabs-north/git-pit][git-pit]] Wse Git over secure peer-to-peer streams [using] holepunch.
+- [[https://cblgh.org/rss-git][rss-git]] Let’s use a normal rss feed to cheaply federate git related (social) activity!
 
 
 ** Inline Issue Tracking
