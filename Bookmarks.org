@@ -40,7 +40,7 @@ packages for Git]].
 - [[https://blog.printf.net/articles/2015/05/29/announcing-gittorrent-a-decentralized-github/][GitTorrent]] A Decentralized GitHub.
 - [[https://github.com/quorumcontrol/dgit][dgit]] Adds decentralized ownership to git - powered by Tupelo DLT and
   Skynet.
-- [[https://github.com/decentlabs-north/git-pit][git-pit]] Wse Git over secure peer-to-peer streams [using] holepunch.
+- [[https://github.com/decentlabs-north/git-pit][git-pit]] Use Git over secure peer-to-peer streams [using] holepunch.
 - [[https://cblgh.org/rss-git][rss-git]] Let’s use a normal rss feed to cheaply federate git related (social) activity!
 
 
