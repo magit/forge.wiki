@@ -32,12 +32,12 @@ packages for Git]].
 
 ** Distributed Forges
 
-- [[https://github.com/forgefed/forgefed][forgefed]] Federation Protocol for Forge Services (extension to
-  ActivityPub).
-- [[https://blog.printf.net/articles/2015/05/29/announcing-gittorrent-a-decentralized-github/][GitTorrent]] A Decentralized GitHub.
 - [[https://radicle.xyz][radicle]] Radicle enables developers to securely collaborate on
   software over a peer-to-peer network built on Git.
 - [[https://scuttlebutt.nz][scuttlebutt]] A decentralised platform. ([[https://www.youtube.com/watch?v=wE3BxeBdvzs][talk]])
+- [[https://github.com/forgefed/forgefed][forgefed]] Federation Protocol for Forge Services (extension to
+  ActivityPub).
+- [[https://blog.printf.net/articles/2015/05/29/announcing-gittorrent-a-decentralized-github/][GitTorrent]] A Decentralized GitHub.
 - [[https://github.com/quorumcontrol/dgit][dgit]] Adds decentralized ownership to git - powered by Tupelo DLT and
   Skynet.
 - [[https://github.com/decentlabs-north/git-pit][git-pit]] Wse Git over secure peer-to-peer streams [using] holepunch.
