@@ -56,7 +56,7 @@ packages for Git]].
     tracker.
    - [[https://github.com/kentaro/emacs-ditz][emacs-ditz]] Emacs interface to Ditz issue tracking system.
 - [[https://github.com/MichaelMure/git-bug][git-bug]] Bug tracker that is fully embedded in git, with bridges to other bug trackers.
-- [[https://bugseverywhere.org/]] “Distributed bugtracker”, designed to complement distributed revision control systems.
+- [[https://bugseverywhere.org/][Bugs Everywhere]] “Distributed bugtracker”, designed to complement distributed revision control systems.
 
 ** Email Workflow
 
