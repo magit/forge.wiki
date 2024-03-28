@@ -74,31 +74,35 @@ repositories. Example for Github these scopes are required:
 - `user` grants access to profile information.
 - `read:org` grants read-only access to organization membership.
 
-## Accessing private GitLab instances via HTTP
+## Accessing unsecured forges
 
-Only secure instances are supported by default (see [issue
-#9](https://github.com/magit/forge/issues/9) for details).
+Initially only secured forges (those using tls) were supported (because I
+assumed that nobody would forgo securing their gitlab and github instances,
+or even that doing so would be impossible.)
 
-However, private GitLab instances via HTTP can easily be configured
-using the following workaround:
+Nowadays (forge v0.4.0) it isn't much more complicated to use unsecured
+instances than those that are properly configured.  In addition to the usual
+setup, you only have to add the `APIHOST` *and* `WEBHOST` of the respective
+entry of `forge-alist` to `ghub-insecure-hosts`.
 
+For example, for an entry
+
+```elisp
+("example.com" "example.com/api/v4" "www.example.com" forge-gitlab-repository)
 ```
-(defclass forge-gitlab-http-repository (forge-gitlab-repository)
-  ((issues-url-format         :initform "http://%h/%o/%n/issues")
-   (issue-url-format          :initform "http://%h/%o/%n/issues/%i")
-   (issue-post-url-format     :initform "http://%h/%o/%n/issues/%i#note_%I")
-   (pullreqs-url-format       :initform "http://%h/%o/%n/merge_requests")
-   (pullreq-url-format        :initform "http://%h/%o/%n/merge_requests/%i")
-   (pullreq-post-url-format   :initform "http://%h/%o/%n/merge_requests/%i#note_%I")
-   (commit-url-format         :initform "http://%h/%o/%n/commit/%r")
-   (branch-url-format         :initform "http://%h/%o/%n/commits/%r")
-   (remote-url-format         :initform "http://%h/%o/%n")
-   (create-issue-url-format   :initform "http://%h/%o/%n/issues/new")
-   (create-pullreq-url-format :initform "http://%h/%o/%n/merge_requests/new")
-   (pullreq-refspec :initform "+refs/merge-requests/*/head:refs/pullreqs/*")))
 
-(add-to-list 'ghub-insecure-hosts "git.private.network.repo/api/v4")
+use
+
+```elisp
+(add-to-list 'ghub-insecure-hosts "example.com/api/v4")
+(add-to-list 'ghub-insecure-hosts "www.example.com")
 ```
+
+*(An earlier kludge for unsecured forges made it necessary that you defined a new
+`forge-repository`-derived class.  If you have done that in the past and want to
+move to the simpler setup described above, then you must first remove all
+repositories that already use that class from the database, and adjust all the
+entries of `forge-alist` that reference that class.)*
 
 ## Accessing private forge through zero trust proxy
 
@@ -107,7 +111,7 @@ access token must be attached to requests. Let `tmp-access-token` be
 a function that returns access token in a string. We can advise
 function `ghub--headers` to inject the access token:
 
-```
+```elisp
 (advice-add 'ghub--headers :around
             (lambda (original-fun headers host &rest r)
               (if (string-match-p (regexp-quote "zero-trust.forge") host)
