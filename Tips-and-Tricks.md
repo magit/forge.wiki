@@ -74,6 +74,11 @@ repositories. Example for Github these scopes are required:
 - `user` grants access to profile information.
 - `read:org` grants read-only access to organization membership.
 
+It's also worth validating that (if applicable) you enable SSO for the token in question (image below redacted).
+
+![image](https://github.com/user-attachments/assets/5b78168b-7522-4464-b04b-e08d320bfa43)
+
+
 ## Accessing unsecured forges
 
 Initially only secured forges (those using tls) were supported (because I
