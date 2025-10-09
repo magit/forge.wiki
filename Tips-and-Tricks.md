@@ -1,6 +1,9 @@
-Please add your tips and tricks here. If you prefer, you can instead [create](https://github.com/magit/forge/discussions/new?category=show-and-tell) a show & tell "discussion".
+Please add your tips and tricks here. If you prefer, you can instead
+[create](https://github.com/magit/forge/discussions/new?category=show-and-tell)
+a show & tell "discussion".
 
-Also see the list of [show & tell "discussions"](https://github.com/magit/forge/discussions/categories/show-and-tell).
+Also see the list of [show & tell
+"discussions"](https://github.com/magit/forge/discussions/categories/show-and-tell).
 
 ----
 
@@ -74,10 +77,10 @@ you have to add
 
 ## Accessing private forge through zero trust proxy
 
-To access a private forge through a zero-trust proxy, an additional
-access token must be attached to requests. Let `tmp-access-token` be
-a function that returns access token in a string. We can advise
-function `ghub--headers` to inject the access token:
+To access a private forge through a zero-trust proxy, an additional access token
+must be attached to requests.  Let `tmp-access-token` be a function that returns
+access token in a string.  We can advise function `ghub--headers` to inject the
+access token:
 
 ```elisp
 (advice-add 'ghub--headers :around
