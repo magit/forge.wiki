@@ -114,3 +114,7 @@ UI:
 ```
 
 <sub>Taken from [#462](https://github.com/magit/forge/discussions/462).</sub>
+
+## How to use gh-cli token
+
+See [#544](https://github.com/magit/forge/discussions/544).
