@@ -50,22 +50,6 @@ To refer to `github.com` as `gh` add to `$XDG_CONFIG_HOME/git/config` or
 See [git-clone(1)](https://git-scm.com/docs/git-clone)
 and [git-config(1)#FILES](https://git-scm.com/docs/git-config#FILES).
 
-## Accessing private repositories or organization
-
-Please ensure your access token has the necessary permissions. The API
-would likely return a 404 to not disclose private
-repositories. Example for Github these scopes are required:
-
-- `repo` grants full read/write access to private and public
-  repositories.
-- `user` grants access to profile information.
-- `read:org` grants read-only access to organization membership.
-
-It's also worth validating that (if applicable) you enable SSO for the token in question (image below redacted).
-
-![image](https://github.com/user-attachments/assets/5b78168b-7522-4464-b04b-e08d320bfa43)
-
-
 ## Accessing unsecured forges
 
 Initially only secured forges (those using tls) were supported (because I
