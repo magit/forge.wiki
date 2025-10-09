@@ -90,3 +90,27 @@ inject the access token:
                          headers)
                        host auth username forge)))
 ```
+
+## How to use Gnome Passwords / Keyring
+
+Add this to your init to instruct emacs to use the secrets api (aka gnome
+passwords/keyring):
+
+```elisp
+(setq auth-sources '("secrets:Login"))
+```
+
+Also see [Secret Service API](https://www.gnu.org/software/emacs/manual/html_node/auth/Secret-Service-API.html).
+
+You need to eval this after you set the auth source as above, to create a secret
+in the gnome keyring with the fields you want since you cannot do this from the
+UI:
+
+```elisp
+(secrets-create-item "login" "Forge Github Token"
+                     "YOUR_GITHUB_TOKEN_GOES_HERE"
+                     :host "api.github.com"
+                     :user "YOUR_USERNAME_GOES_HERE^forge")
+```
+
+<sub>Taken from [#462](https://github.com/magit/forge/discussions/462).</sub>
