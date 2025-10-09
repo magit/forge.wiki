@@ -50,35 +50,27 @@ To refer to `github.com` as `gh` add to `$XDG_CONFIG_HOME/git/config` or
 See [git-clone(1)](https://git-scm.com/docs/git-clone)
 and [git-config(1)#FILES](https://git-scm.com/docs/git-config#FILES).
 
-## Accessing unsecured forges
+## Accessing unsecured hosts
 
 Initially only secured forges (those using tls) were supported (because I
-assumed that nobody would forgo securing their gitlab and github instances,
-or even that doing so would be impossible.)
+assumed that nobody would forgo securing their gitlab and github instances).
 
-Nowadays (forge v0.4.0) it isn't much more complicated to use unsecured
-instances than those that are properly configured.  In addition to the usual
-setup, you only have to add the `APIHOST` *and* `WEBHOST` of the respective
-entry of `forge-alist` to `ghub-insecure-hosts`.
+The consequence is that in addition to the usual setup, you additionally have
+to add the `APIHOST` *and* `WEBHOST` of the respective `forge-alist` entry to
+`ghub-insecure-hosts` as well.
 
-For example, for an entry
+For example, for this `forge-alist` entry
 
 ```elisp
 ("example.com" "example.com/api/v4" "www.example.com" forge-gitlab-repository)
 ```
 
-use
+you have to add
 
 ```elisp
 (add-to-list 'ghub-insecure-hosts "example.com/api/v4")
 (add-to-list 'ghub-insecure-hosts "www.example.com")
 ```
-
-*(An earlier kludge for unsecured forges made it necessary that you defined a new
-`forge-repository`-derived class.  If you have done that in the past and want to
-move to the simpler setup described above, then you must first remove all
-repositories that already use that class from the database, and adjust all the
-entries of `forge-alist` that reference that class.)*
 
 ## Accessing private forge through zero trust proxy
 
