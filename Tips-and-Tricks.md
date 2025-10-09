@@ -78,15 +78,17 @@ you have to add
 ## Accessing private forge through zero trust proxy
 
 To access a private forge through a zero-trust proxy, an additional access token
-must be attached to requests.  Let `tmp-access-token` be a function that returns
-access token in a string.  We can advise function `ghub--headers` to inject the
-access token:
+must be attached to requests.  Assuming `get-zero-trust-token` is a function
+that returns the appropriate token as a string, we can advise `ghub--headers` to
+inject the access token:
 
 ```elisp
 (advice-add 'ghub--headers :around
-            (lambda (original-fun headers host &rest r)
-              (if (string-match-p (regexp-quote "zero-trust.forge") host)
-                  (push (cons "access-token" (tmp-access-token)) headers)
-                nil)
-              (apply original-fun headers host r)))
+            (lambda (fn headers host auth username forge)
+              (funcall fn
+                       (if-let* ((_(string-match-p "zero-trust\\.forge" host))
+                                 (token (get-zero-trust-token host)))
+                           `(("access-token" . ,token) ,@headers)
+                         headers)
+                       host auth username forge)))
 ```
