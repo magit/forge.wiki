@@ -4,64 +4,51 @@ Also see the list of [show & tell "discussions"](https://github.com/magit/forge/
 
 ----
 
-## Using SSH identities
+## Host petnames
 
-Given an SSH identity such as
+You might want to use `gh:` instead of having to type `github.com/` over
+and over again.
 
-```
-$ cat ~/.ssh/config
-Host gh
-     HostName github.com
-     User git
-```
+There are at least two methods to achieve that when using Git and Magit.
+Make sure to *not* combine the two approaches for the same host.
 
-`git` knows how to deal with the `gh` host alias, for example:
+Regardless of what approach you chose, test with something like:
 
 ```
 $ git clone gh:magit/forge
 ```
 
-### Teaching Forge about SSH identities
+If that works, it should also work in Magit; without any Magit specific
+configuration.
 
-> [!IMPORTANT]
-> Starting with Forge v0.4.0, this isn't necessary anymore. If you added such an entry in the past, you should remove it.
+(Before v0.4, Magit needed some extra configuration for the second approach
+to work.  If any entries remain in `forge-alist`, which reference an alias,
+then please remove that.)
 
-Forge needs a little bit of help though.  You need to add a new entry
-to `forge-alist`.
+### SSH identities
 
-The entry for `github.com` looks like this:
+To refer to `github.com` as `gh` add to `~/.ssh/config`:
 
-```emacs-lisp
-("github.com"
- "api.github.com"
- "github.com"
- forge-github-repository)
+```
+Host gh
+     HostName github.com
+     User git
 ```
 
-You need to add another entry for `gh`, which is very similar to the
-`github.com` entry, should come *after* that, and looks like this:
+See [ssh_config(5)#Hostname](https://man.openbsd.org/ssh_config#Hostname).
 
-```emacs-lisp
-("gh"
- "api.github.com"
- "github.com"
- forge-github-repository)
-```
+### Git URL rewriting
 
-### Using Git URL rewriting instead
-
-Given the above SSH identity you might want to consider using Git's
-URL rewriting functionality instead.  To do so remove the respective
-configuration from `~/.ssh/config`, and then add something like this
-to `~/.config/git/config`:
+To refer to `github.com` as `gh` add to `$XDG_CONFIG_HOME/git/config` or
+`~/.gitconfig`:
 
 ```
 [url "git@github.com:"]
 	insteadOf = gh:
 ```
 
-If you use this approach, then you do not have to (and should not) add
-an entry for `gh` to `forge-alist`.
+See [git-clone(1)](https://git-scm.com/docs/git-clone)
+and [git-config(1)#FILES](https://git-scm.com/docs/git-config#FILES).
 
 ## Accessing private repositories or organization
 
