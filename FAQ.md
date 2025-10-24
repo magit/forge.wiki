@@ -47,4 +47,3 @@ unfinished pull-requests:
 - #254 [Git**ea**](https://github.com/magit/forge/issues/254) (todo)
 - #198 [Bitbucket](https://github.com/magit/forge/pull/198) (unfinished)
 - #60 [Gerrit](https://github.com/magit/forge/issues/60)
-- #50 [AWS CodeCommit](https://github.com/magit/forge/issues/50)
