@@ -1,7 +1,7 @@
 ## Documentation
 ### Manual
 
-View it inside Emacs or [here](https://magit.vc/manual/forge).
+View it inside Emacs or [here](https://docs.magit.vc/forge).
 
 ### Getting Started
 
