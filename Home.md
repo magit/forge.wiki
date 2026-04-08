@@ -5,7 +5,7 @@ View it inside Emacs or [here](https://docs.magit.vc/forge).
 
 ### Getting Started
 
-See [Getting Started](https://magit.vc/manual/forge/Getting-Started.html) in
+See [Getting Started](https://docs.magit.vc/forge/Getting-Started.html) in
 the manual.  It is a somewhat lengthy introduction, but I strongly recommend
 that you do not skip it.
 
