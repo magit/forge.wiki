@@ -6,7 +6,7 @@ to a list of such questions, which hasn't been fully streamlined yet.
 
 ## Do you plan to add/extend support for forge X?
 
-As explained [in the manual](https://magit.vc/manual/forge/Supported-Forges-and-Hosts.html)
+As explained [in the manual](https://docs.magit.vc/forge/Supported-Forges-and-Hosts.html)
 there are two levels of support provided by this package:
 
 > Currently Forge supports two forges [Github and Gitlab] and three
